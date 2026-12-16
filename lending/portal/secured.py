@@ -151,7 +151,7 @@ def refused(error: Refused) -> dict:
 # The page
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_secured_loan() -> dict:
 	customer = borrower()
 	payload = shell_payload(_("Loan against securities"), "", get_loans([customer]))
@@ -374,7 +374,7 @@ def id_label() -> str:
 	return verification.portal_labels()["tax_id"]
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def verify_tax_id() -> dict:
 	customer = borrower()
@@ -434,7 +434,7 @@ def verified_kyc(customer: str):
 	return kyc
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def send_holdings_otp() -> dict:
 	customer = borrower()
@@ -458,7 +458,7 @@ def send_holdings_otp() -> dict:
 	}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def fetch_holdings() -> dict:
 	customer = borrower()
@@ -526,7 +526,7 @@ def product_payload(application: str | None) -> dict:
 	}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=20, seconds=60 * 60)
 def start_application() -> dict:
 	customer = borrower()
@@ -702,7 +702,7 @@ def application_payload(application: str | None) -> dict:
 # Step 4: KYC
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def start_kyc() -> dict:
 	customer = borrower()
@@ -728,7 +728,7 @@ def start_kyc() -> dict:
 	return {"ok": True, "redirect_url": output.get("redirect_url")}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def complete_kyc() -> dict:
 	customer = borrower()
 	kyc = kyc_record(customer)
@@ -782,7 +782,7 @@ def complete_kyc() -> dict:
 	return {"ok": True}
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_kyc_consent() -> dict:
 	customer = borrower()
 	assert_sample_kyc(customer)
@@ -794,7 +794,7 @@ def get_kyc_consent() -> dict:
 	}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def give_kyc_consent() -> dict:
 	from lending.loan_integrations.sample_verification import give_consent
 
@@ -823,7 +823,7 @@ def assert_sample_kyc(customer: str):
 # Step 5: Pledge funds
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def send_pledge_otp() -> dict:
 	customer = borrower()
@@ -860,7 +860,7 @@ def pledge_request(application):
 	return frappe.get_doc("Loan Security Assignment", name)
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def confirm_pledge() -> dict:
 	customer = borrower()
@@ -907,7 +907,7 @@ def pledge_payload(application: str | None) -> dict:
 # Step 6: Bank details
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def save_bank_account() -> dict:
 	customer = borrower()
@@ -994,7 +994,7 @@ def bank_payload(application: str | None) -> dict:
 # Step 7: E-sign
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def start_esign() -> dict:
 	customer = borrower()
@@ -1082,7 +1082,7 @@ def sanction_context(application) -> dict:
 	}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=30, seconds=60 * 60)
 def complete_esign() -> dict:
 	customer = borrower()
@@ -1170,7 +1170,7 @@ def esign_payload(application: str | None) -> dict:
 	}
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def download_sanction_letter():
 	application = journey_application(borrower())
 	file_url = frappe.db.get_value("Loan Application", application, "sanction_letter") if application else None
@@ -1190,14 +1190,14 @@ def download_sanction_letter():
 	frappe.local.response.type = "pdf"
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_esign_consent() -> dict:
 	application = assert_sample_esign(borrower())
 
 	return {**brand_payload(), "customer_name": application.applicant_name, "letter": LETTER_URL}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def give_esign_consent() -> dict:
 	from lending.loan_integrations.sample_verification import sign
@@ -1263,7 +1263,7 @@ def loan_payload(application: str | None) -> dict:
 # After the loan step: the money
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
 def withdraw() -> dict:
 	customer = borrower()
