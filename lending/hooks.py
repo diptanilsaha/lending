@@ -7,6 +7,9 @@ app_license = "GNU General Public License (v3)"
 required_apps = ["erpnext"]
 app_logo_url = "/assets/lending/images/frappe-lending-logo.svg"
 
+# Website Users (borrowers) reach only methods with allow_website_user=True or allow_guest=True.
+enforce_website_user_check = True
+
 add_to_apps_screen = [
 	{
 		"name": "lending",
