@@ -34,7 +34,7 @@ def as_download(html: str, filename: str):
 	frappe.local.response.type = "pdf"
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def download_statement():
 	payload = get_statement_page()
 	period = _("{0} to {1}").format(
@@ -61,7 +61,7 @@ def download_statement():
 	as_download(html, f"statement-{payload['from_date']}-to-{payload['to_date']}.pdf")
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def download_certificate():
 	payload = get_certificate_page()
 

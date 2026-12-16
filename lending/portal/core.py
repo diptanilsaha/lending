@@ -233,7 +233,7 @@ def account_switch() -> dict:
 	return {"can_switch": len(get_loans(customers)) > 1 if customers else False}
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_dashboard() -> dict:
 	# Imported here: preview builds on this module.
 	from lending.portal import preview

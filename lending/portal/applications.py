@@ -54,7 +54,7 @@ DETAIL_FIELDS = (
 )
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_application_detail() -> dict:
 	# Imported here: preview builds on this module.
 	from lending.portal import preview

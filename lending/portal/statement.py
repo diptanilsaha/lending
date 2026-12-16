@@ -94,7 +94,7 @@ def download_url(method: str, **params) -> str:
 	return f"/api/method/lending.portal.downloads.{method}" + (f"?{query}" if query else "")
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_statement_page() -> dict:
 	from lending.loan_management.report.loan_statement_of_account.loan_statement_of_account import (
 		execute,
@@ -240,7 +240,7 @@ def statement_summary(entries: list[dict], opening: float, to_date: str, account
 	}
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_certificate_page() -> dict:
 	from lending.portal import preview
 

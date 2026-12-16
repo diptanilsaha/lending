@@ -49,7 +49,7 @@ DETAIL_FIELDS = (
 DRAWABLE_STATUSES = ("Sanctioned", "Partially Disbursed", "Active")
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_loan_detail() -> dict:
 	if preview.is_preview():
 		return preview.loan_detail(frappe.form_dict.get("name"))
@@ -79,7 +79,7 @@ def get_loan_detail() -> dict:
 	return payload
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def request_disbursement() -> dict:
 	preview.refuse_writes()
 	name = frappe.form_dict.get("name")

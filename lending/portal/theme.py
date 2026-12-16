@@ -55,7 +55,7 @@ HTML_TAG = re.compile(r"<html\b")
 HEAD_TAG = re.compile(r"<head\b[^>]*>")
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def set_appearance(appearance: str) -> str:
 	# Imported here: preview builds on this module.
 	from lending.portal import preview

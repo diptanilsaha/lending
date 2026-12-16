@@ -39,7 +39,7 @@ def page_rows() -> list[dict]:
 	]
 
 
-@frappe.whitelist(methods=["GET"])
+@frappe.whitelist(allow_website_user=True, methods=["GET"])
 def find() -> dict:
 	# The preview has no Ctrl+K; asked anyway, it must not answer with the editor's own records.
 	if preview.is_preview():

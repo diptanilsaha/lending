@@ -650,7 +650,7 @@ def create_account() -> dict:
 	}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 @preview.refused
 @rate_limit(limit=5, seconds=60 * 60)
 def create_customer_lead() -> dict:
@@ -715,7 +715,7 @@ def on_file(customer: str) -> dict:
 	}
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_new_application_page() -> dict:
 	customers = get_portal_customers()
 

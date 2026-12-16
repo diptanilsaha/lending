@@ -15,7 +15,7 @@ from lending.portal.core import (
 )
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_accounts_page() -> dict:
 	customers = get_portal_customers()
 	loans = get_loans(customers) if customers else []
@@ -37,7 +37,7 @@ def get_accounts_page() -> dict:
 	return payload
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def choose_account(name: str) -> dict:
 	preview.refuse_writes()
 	customers = get_portal_customers()

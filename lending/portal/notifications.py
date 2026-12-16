@@ -51,7 +51,7 @@ def current_rows() -> tuple[list[dict], list[dict]]:
 	return attention_rows(applications, schedule), activity_rows(events)
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_notifications() -> dict:
 	waiting, activity = current_rows()
 	shown = waiting[:ATTENTION_LIMIT]
@@ -72,7 +72,7 @@ def get_notifications() -> dict:
 	}
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def mark_all_as_read() -> dict:
 	"""Mark the server's current rows read; nothing comes from the browser, which also prunes stale keys."""
 	# The preview runs as the settings editor: the made-up rows' keys would replace the editor's own.

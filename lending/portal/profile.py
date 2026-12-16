@@ -29,7 +29,7 @@ EDITABLE_ADDRESS = (
 )
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website_user=True)
 def get_profile_page() -> dict:
 	# Imported here: preview builds on this module.
 	from lending.portal import preview
@@ -298,7 +298,7 @@ def save_address(customer: str, customers: list[str], data: dict):
 	return address.name
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist(allow_website_user=True, methods=["POST"])
 def save_profile() -> dict:
 	from lending.portal import preview
 
